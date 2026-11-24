@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Release build into build/PromptsPerHour.app, with the pph CLI bundled
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+swift build -c release
+BIN="$(swift build -c release --show-bin-path)"
+APP="build/PromptsPerHour.app"
+
+rm -rf "$APP"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Helpers" "$APP/Contents/Resources"
+cp "$BIN/PPHApp" "$APP/Contents/MacOS/PromptsPerHour"
+cp "$BIN/pph" "$APP/Contents/Helpers/pph"
+cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+cp -R Resources/en.lproj Resources/ko.lproj "$APP/Contents/Resources/"
+
+cat > "$APP/Contents/Info.plist" <<'PLIST'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key><string>PromptsPerHour</string>
+    <key>CFBundleIdentifier</key><string>kr.co.dspia.pph</string>
+    <key>CFBundleExecutable</key><string>PromptsPerHour</string>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
+    <key>CFBundleDevelopmentRegion</key><string>en</string>
+    <key>CFBundleLocalizations</key><array><string>en</string><string>ko</string></array>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>0.1.0</string>
+    <key>LSMinimumSystemVersion</key><string>14.0</string>
+    <key>LSUIElement</key><true/>
+</dict>
+</plist>
+PLIST
+
+codesign --force --deep --sign - "$APP"
+echo "$APP"
