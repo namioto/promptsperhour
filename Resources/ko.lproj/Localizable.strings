@@ -1,0 +1,48 @@
+/* Dashboard */
+"Prompts you sent in the last 60 minutes, across all sessions" = "최근 60분 동안 모든 세션에서 직접 보낸 프롬프트 수";
+"= %lld prompts" = "= %lld회";
+"Excludes automated prompts and prompts inside subagents" = "자동 프롬프트와 서브에이전트가 받은 프롬프트 제외";
+"S  Active sessions (60 min avg)" = "S 60분 평균 활성 세션";
+"%@ (now %lld)" = "%1$@ (현재 %2$lld)";
+"Multi-session bonus" = "멀티세션 가산";
+"Active session: the agent is working, or you sent a prompt in the last %lld minutes. S averages samples over the last 60 minutes, skipping time the app was not running." = "활성 세션: AI가 작업 중이거나 최근 %lld분 안에 입력한 세션. S는 최근 60분 동안 기록한 값의 평균이고, 앱이 꺼져 있던 구간은 빠짐";
+"Prompts today" = "오늘 프롬프트";
+"Active sessions" = "활성 세션";
+"Open sessions" = "열린 세션";
+"PPH, last %lld hours" = "최근 %lld시간 PPH";
+"Time" = "시각";
+"Period" = "기간";
+"Prompts" = "프롬프트";
+"Peak Intensity" = "최대 Intensity";
+"Sessions" = "세션";
+"Sessions (60 min / today)" = "세션 (60분 / 오늘)";
+"Hooks connected" = "Hook 연결됨";
+"Install Claude Code hooks" = "Claude Code Hook 설치";
+"Run `pph install` to set up hooks" = "`pph install`로 Hook 설치";
+"Launch at login" = "로그인 시 실행";
+"Quit" = "종료";
+
+/* Periods */
+"Today" = "오늘";
+"This week" = "이번 주";
+"This month" = "이번 달";
+
+/* Messages */
+"Failed to register hooks: %@" = "Hook 등록 실패: %@";
+"Failed to change login item: %@" = "로그인 항목 변경 실패: %@";
+"Allow it in System Settings > General > Login Items" = "시스템 설정 > 일반 > 로그인 항목에서 허용 필요";
+"Language" = "언어";
+"System" = "시스템";
+
+/* Settings */
+"Settings" = "설정";
+"General" = "일반";
+"Hooks" = "Hook";
+"Connected" = "연결됨";
+"Not installed" = "설치 안 됨";
+"Hooks not installed" = "Hook 설치 안 됨";
+"Install hooks" = "Hook 설치";
+"Reinstall hooks" = "Hook 다시 설치";
+"Adds one async hook to ~/.claude/settings.json and keeps a backup of the original." = "~/.claude/settings.json에 async hook 1개를 추가하고 원본은 백업해 둡니다.";
+"About" = "정보";
+"Version" = "버전";
