@@ -46,3 +46,4 @@
 "Adds one async hook to ~/.claude/settings.json and keeps a backup of the original." = "~/.claude/settings.json에 async hook 1개를 추가하고 원본은 백업해 둡니다.";
 "About" = "정보";
 "Version" = "버전";
+"Sessions you prompt today appear here" = "오늘 프롬프트를 보낸 세션이 여기에 표시됩니다";

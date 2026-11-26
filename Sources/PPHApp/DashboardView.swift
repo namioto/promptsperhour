@@ -161,13 +161,19 @@ struct DashboardView: View {
         }
     }
 
-    @ViewBuilder
+    /// Rows reserved in the session list
+    private static let sessionRows = 6
+
+    // Fixed height: MenuBarExtra does not resize its window when content height changes
     private var sessionList: some View {
         let shown = s.sessions.filter { $0.isActive || $0.promptsToday > 0 }
-        if !shown.isEmpty {
+        return VStack(alignment: .leading, spacing: 4) {
+            Text("Sessions (60 min / today)").font(.caption).foregroundStyle(.secondary)
             VStack(alignment: .leading, spacing: 4) {
-                Text("Sessions (60 min / today)").font(.caption).foregroundStyle(.secondary)
-                ForEach(shown.prefix(8)) { session in
+                if shown.isEmpty {
+                    Text("Sessions you prompt today appear here").font(.callout).foregroundStyle(.secondary)
+                }
+                ForEach(shown.prefix(Self.sessionRows)) { session in
                     HStack {
                         Circle()
                             .fill(session.isWorking ? Color.green : session.isActive ? Color.yellow : Color.gray.opacity(0.4))
@@ -181,6 +187,7 @@ struct DashboardView: View {
                     .font(.callout)
                 }
             }
+            .frame(height: CGFloat(Self.sessionRows) * 20 - 4, alignment: .top)
         }
     }
 
@@ -268,7 +275,9 @@ private struct Stat: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 1) {
             Text(title).font(.caption2).foregroundStyle(.secondary)
-                .lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                // One line in every language, so the window height never changes
+                .lineLimit(1)
+                .minimumScaleFactor(0.85)
             Text(value).font(.title3.weight(.semibold)).monospacedDigit()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
