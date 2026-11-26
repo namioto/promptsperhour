@@ -45,9 +45,17 @@ struct SettingsView: View {
 
             Section("About") {
                 LabeledContent("Version", value: version)
+                LabeledContent("GitHub") {
+                    Link("namioto/promptsperhour", destination: URL(string: "https://github.com/namioto/promptsperhour")!)
+                }
             }
         }
         .formStyle(.grouped)
+        .safeAreaInset(edge: .bottom) {
+            Text(verbatim: "© 2026 namioto. MIT License.")
+                .font(.caption).foregroundStyle(.secondary)
+                .padding(.bottom, 12)
+        }
         .frame(width: 420)
         .fixedSize(horizontal: false, vertical: true)
         .environment(\.locale, model.language.locale)
