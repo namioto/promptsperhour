@@ -47,3 +47,5 @@
 "About" = "정보";
 "Version" = "버전";
 "Sessions you prompt today appear here" = "오늘 프롬프트를 보낸 세션이 여기에 표시됩니다";
+"Peak PPH" = "최대 PPH";
+"PPH (Prompts Per Hour)" = "PPH (시간당 프롬프트 수)";
