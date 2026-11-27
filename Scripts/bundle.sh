@@ -1,10 +1,18 @@
 #!/usr/bin/env bash
-# Release build into build/PromptsPerHour.app, with the pph CLI bundled
+# Universal (Apple Silicon + Intel) release build into build/PromptsPerHour.app, with the pph CLI bundled
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-swift build -c release
-BIN="$(swift build -c release --show-bin-path)"
+ARCHS=(arm64 x86_64)
+for arch in "${ARCHS[@]}"; do
+  swift build -c release --triple "$arch-apple-macosx14.0"
+done
+BIN="build/universal"
+mkdir -p "$BIN"
+for product in PPHApp pph; do
+  lipo -create -output "$BIN/$product" \
+    $(for arch in "${ARCHS[@]}"; do echo ".build/$arch-apple-macosx/release/$product"; done)
+done
 APP="build/PromptsPerHour.app"
 
 rm -rf "$APP"
