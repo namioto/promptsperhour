@@ -141,7 +141,7 @@ swift test
 
 ### Release
 
-Bump the version in `Scripts/bundle.sh`, add a section to `CHANGELOG.md`, then run `Scripts/release.sh` on `main`. It builds the universal app, tags the release, uploads the zip to GitHub Releases, and opens and merges the cask update in the Homebrew tap. `Scripts/release.sh --local` builds the zip and a cask pointing at it, for testing without publishing.
+Changes collect under `## Unreleased` in `CHANGELOG.md`. To release, open a PR that renames that heading to the new version and bumps `Scripts/bundle.sh` (minor for features, patch for fixes), merge it, then run `Scripts/release.sh` on `main`. It builds the universal app, tags the release, uploads the zip to GitHub Releases, and opens and merges the cask update in the Homebrew tap. `Scripts/release.sh --local` builds the zip and a cask pointing at it, for testing without publishing.
 
 ### Project layout
 
