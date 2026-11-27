@@ -1,0 +1,13 @@
+# Changelog
+
+## 0.1.0
+
+First release.
+
+- Menu bar gauge of PPH (prompts per hour) and AI Intensity across all Claude Code sessions
+- Counts only prompts you type: scheduled tasks, background notifications, agent messages, and `claude -p` runs are excluded
+- Dashboard with active and open sessions, a two-hour trend, and today, this week, and this month stats
+- Click PPH or AI Intensity to see how the value was calculated
+- Registers its Claude Code hook on first launch and repairs the path after updates
+- English and Korean, with an in-app language setting
+- Universal app for Apple Silicon and Intel Macs
