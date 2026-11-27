@@ -4,6 +4,7 @@ import SwiftUI
 
 struct DashboardView: View {
     let model: DashboardModel
+    let updater: Updater
     private var s: MetricsSnapshot { model.snapshot }
 
     var body: some View {
@@ -191,14 +192,26 @@ struct DashboardView: View {
         }
     }
 
+    // One line in every state, so the window height never changes
     private var footer: some View {
         HStack {
-            if model.hookInstalled {
-                Label("Hooks connected", systemImage: "checkmark.circle.fill")
-                    .foregroundStyle(.green)
-            } else {
+            if !model.hookInstalled {
                 Label("Hooks not installed", systemImage: "exclamationmark.triangle.fill")
                     .foregroundStyle(.orange)
+            } else if updater.state == .updating {
+                Label("Updating…", systemImage: "arrow.down.circle")
+                    .foregroundStyle(.secondary)
+            } else if let release = updater.available {
+                Button {
+                    updater.install()
+                } label: {
+                    Label("Update to \(release.version)", systemImage: "arrow.down.circle.fill")
+                }
+                .buttonStyle(.borderless)
+                .foregroundStyle(.tint)
+            } else {
+                Label("Hooks connected", systemImage: "checkmark.circle.fill")
+                    .foregroundStyle(.green)
             }
             Spacer()
             SettingsButton()

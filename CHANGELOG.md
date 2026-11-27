@@ -11,3 +11,4 @@ First release.
 - Registers its Claude Code hook on first launch and repairs the path after updates
 - English and Korean, with an in-app language setting
 - Universal app for Apple Silicon and Intel Macs
+- Daily update check with a one-click `brew upgrade` for Homebrew installs
