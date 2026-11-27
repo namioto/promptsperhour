@@ -50,6 +50,14 @@ final class DashboardModel {
 
     var canInstallHooks: Bool { cliPath != nil }
 
+    /// Only a copy in an Applications folder manages hooks and the login item on its own,
+    /// so running a build or a downloaded copy elsewhere does not take them over
+    private var isInstalledCopy: Bool {
+        let path = Bundle.main.bundleURL.resolvingSymlinksInPath().path
+        let home = FileManager.default.homeDirectoryForCurrentUser.path
+        return path.hasPrefix("/Applications/") || path.hasPrefix(home + "/Applications/")
+    }
+
     /// Set when the user removes the hooks in Settings, so launches stop re-adding them
     private static let hooksRemovedKey = "hooksRemovedByUser"
 
@@ -97,7 +105,7 @@ final class DashboardModel {
 
     /// Registers the hook on first launch and repairs its path after an update or move
     private func ensureHooks() {
-        guard let cliPath, !UserDefaults.standard.bool(forKey: Self.hooksRemovedKey) else { return }
+        guard let cliPath, isInstalledCopy, !UserDefaults.standard.bool(forKey: Self.hooksRemovedKey) else { return }
         let installer = HookInstaller(executablePath: cliPath)
         guard !installer.isCurrent() else { return }
         do {
@@ -134,7 +142,7 @@ final class DashboardModel {
     /// Registers once on the first launch per app path, then respects the user's choice
     private func enableLaunchAtLoginOnFirstRun() {
         let key = "loginItemConfigured:\(Bundle.main.bundlePath)"
-        guard cliPath != nil, !UserDefaults.standard.bool(forKey: key) else { return }
+        guard cliPath != nil, isInstalledCopy, !UserDefaults.standard.bool(forKey: key) else { return }
         UserDefaults.standard.set(true, forKey: key)
         setLaunchAtLogin(true)
     }
