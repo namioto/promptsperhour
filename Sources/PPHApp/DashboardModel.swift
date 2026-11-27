@@ -50,8 +50,12 @@ final class DashboardModel {
 
     var canInstallHooks: Bool { cliPath != nil }
 
+    /// Set when the user removes the hooks in Settings, so launches stop re-adding them
+    private static let hooksRemovedKey = "hooksRemovedByUser"
+
     init() {
         enableLaunchAtLoginOnFirstRun()
+        ensureHooks()
         // Keep enough history for this month's peak Intensity
         samples = sampleStore.prune(before: Date().addingTimeInterval(-40 * 86_400))
         refreshStatus()
@@ -91,10 +95,35 @@ final class DashboardModel {
         if installed != hookInstalled { hookInstalled = installed }
     }
 
+    /// Registers the hook on first launch and repairs its path after an update or move
+    private func ensureHooks() {
+        guard let cliPath, !UserDefaults.standard.bool(forKey: Self.hooksRemovedKey) else { return }
+        let installer = HookInstaller(executablePath: cliPath)
+        guard !installer.isCurrent() else { return }
+        do {
+            try installer.install()
+        } catch {
+            hookError = error.localizedDescription
+        }
+    }
+
     func installHooks() {
         guard let cliPath else { return }
         do {
             try HookInstaller(executablePath: cliPath).install()
+            UserDefaults.standard.set(false, forKey: Self.hooksRemovedKey)
+            hookError = nil
+        } catch {
+            hookError = error.localizedDescription
+        }
+        refreshStatus()
+    }
+
+    func removeHooks() {
+        guard let cliPath else { return }
+        do {
+            try HookInstaller(executablePath: cliPath).uninstall()
+            UserDefaults.standard.set(true, forKey: Self.hooksRemovedKey)
             hookError = nil
         } catch {
             hookError = error.localizedDescription

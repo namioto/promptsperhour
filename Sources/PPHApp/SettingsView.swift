@@ -32,11 +32,16 @@ struct SettingsView: View {
                     }
                 }
                 if model.canInstallHooks {
-                    Button(model.hookInstalled ? "Reinstall hooks" : "Install hooks") { model.installHooks() }
+                    HStack {
+                        Button(model.hookInstalled ? "Reinstall hooks" : "Install hooks") { model.installHooks() }
+                        if model.hookInstalled {
+                            Button("Remove hooks") { model.removeHooks() }
+                        }
+                    }
                 } else {
                     Text("Run `pph install` to set up hooks").foregroundStyle(.secondary)
                 }
-                Text("Adds one async hook to ~/.claude/settings.json and keeps a backup of the original.")
+                Text("Adds one async hook to ~/.claude/settings.json on first launch and keeps a backup of the original. Without it, nothing is counted.")
                     .font(.caption).foregroundStyle(.secondary)
                 if let error = model.hookError {
                     Text("Failed to register hooks: \(error)").foregroundStyle(.red)
