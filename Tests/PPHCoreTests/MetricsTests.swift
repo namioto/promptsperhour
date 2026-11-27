@@ -248,3 +248,22 @@ func scoreAddsLogSessionBonus(pph: Int, sessions: Int, expected: Double) {
     // A moved app is no longer current
     #expect(!HookInstaller(settingsURL: url, executablePath: "/moved/pph").isCurrent())
 }
+
+@Test(arguments: [
+    ("0.2.0", "0.1.0", true), ("0.10.0", "0.9.9", true), ("1.0.0", "0.99.0", true),
+    ("0.1.0", "0.1.0", false), ("0.1.0", "0.2.0", false),
+])
+func updateVersionComparison(candidate: String, current: String, newer: Bool) {
+    #expect(UpdateCheck.isNewer(candidate, than: current) == newer)
+}
+
+@Test func parseLatestReleaseSkipsPrereleasesAndOddTags() {
+    func json(_ tag: String, prerelease: Bool = false) -> Data {
+        Data(#"{"tag_name":"\#(tag)","html_url":"https://example.com/r","draft":false,"prerelease":\#(prerelease)}"#.utf8)
+    }
+    #expect(UpdateCheck.parseLatest(json("v0.2.0"))?.version == "0.2.0")
+    #expect(UpdateCheck.parseLatest(json("0.3.1"))?.version == "0.3.1")
+    #expect(UpdateCheck.parseLatest(json("v0.2.0-beta.1")) == nil)
+    #expect(UpdateCheck.parseLatest(json("v0.2.0", prerelease: true)) == nil)
+    #expect(UpdateCheck.parseLatest(Data("{}".utf8)) == nil)
+}

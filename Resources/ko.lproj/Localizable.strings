@@ -50,3 +50,18 @@
 "Peak PPH" = "최대 PPH";
 "PPH (Prompts Per Hour)" = "PPH (시간당 프롬프트 수)";
 "Remove hooks" = "Hook 제거";
+
+/* Updates */
+"Updating…" = "업데이트 중…";
+"Update to %@" = "%@(으)로 업데이트";
+"Download %@" = "%@ 다운로드";
+"Updates" = "업데이트";
+"Check for updates automatically" = "자동으로 업데이트 확인";
+"Check now" = "지금 확인";
+"Checking…" = "확인 중…";
+"You're up to date" = "최신 버전입니다";
+"A new version is available" = "새 버전이 있습니다";
+"Updating with Homebrew" = "Homebrew로 업데이트 중";
+"Couldn't check for updates" = "업데이트를 확인하지 못했습니다";
+"Version %@" = "버전 %@";
+"Asks GitHub once a day for the latest version number. Nothing else is sent." = "하루 한 번 GitHub에 최신 버전 번호만 물어봅니다. 다른 정보는 보내지 않습니다.";

@@ -25,6 +25,8 @@ Requires macOS 14 or later and Claude Code.
 
 Coming soon. Until then, you can [build from source](#build-from-source).
 
+When a new version is out, the dashboard shows an update button. For Homebrew installs it runs `brew upgrade --cask promptsperhour` and reopens the app; otherwise it opens the release page.
+
 On first launch the app registers its Claude Code hook and adds itself to your login items; you can change both in Settings.
 
 ## What it shows
@@ -58,7 +60,7 @@ Subagents are left out: the agent usually decides to spawn them on its own, and 
 
 - On first launch, PromptsPerHour adds one async `UserPromptSubmit` hook to `~/.claude/settings.json`, after backing the file up. You can remove it in Settings.
 - Prompt text is never stored. Only metadata is recorded: timestamp, event name, session ID, working directory, and session title.
-- Everything stays on your Mac. The app makes no network requests.
+- Everything stays on your Mac. The only network request is a once-a-day check of the latest version number on GitHub, which you can turn off in Settings.
 - The hook prints nothing, so Claude Code is never slowed down.
 
 ## Only your prompts count

@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SettingsView: View {
     let model: DashboardModel
+    let updater: Updater
 
     private var version: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "dev"
@@ -46,6 +47,32 @@ struct SettingsView: View {
                 if let error = model.hookError {
                     Text("Failed to register hooks: \(error)").foregroundStyle(.red)
                 }
+            }
+
+            Section("Updates") {
+                Toggle("Check for updates automatically", isOn: Binding(get: { updater.autoCheck }, set: { updater.autoCheck = $0 }))
+                LabeledContent {
+                    switch updater.state {
+                    case .available(let release):
+                        Button(updater.isHomebrew ? "Update to \(release.version)" : "Download \(release.version)") { updater.install() }
+                    case .updating:
+                        Text("Updating…").foregroundStyle(.secondary)
+                    default:
+                        Button("Check now") { Task { await updater.check() } }
+                            .disabled(updater.state == .checking)
+                    }
+                } label: {
+                    switch updater.state {
+                    case .checking: Text("Checking…")
+                    case .upToDate: Text("You're up to date")
+                    case .available: Text("A new version is available")
+                    case .updating: Text("Updating with Homebrew")
+                    case .failed: Text("Couldn't check for updates")
+                    case .idle: Text("Version \(version)")
+                    }
+                }
+                Text("Asks GitHub once a day for the latest version number. Nothing else is sent.")
+                    .font(.caption).foregroundStyle(.secondary)
             }
 
             Section("About") {

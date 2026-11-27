@@ -4,6 +4,7 @@ import SwiftUI
 @main
 struct PPHApp: App {
     @State private var model = DashboardModel()
+    @State private var updater = Updater()
 
     init() {
         // Hide the Dock icon even when running outside the app bundle
@@ -12,7 +13,7 @@ struct PPHApp: App {
 
     var body: some Scene {
         MenuBarExtra {
-            DashboardView(model: model)
+            DashboardView(model: model, updater: updater)
         } label: {
             Text("PPH \(model.snapshot.pph)")
                 .monospacedDigit()
@@ -20,7 +21,7 @@ struct PPHApp: App {
         .menuBarExtraStyle(.window)
 
         Settings {
-            SettingsView(model: model)
+            SettingsView(model: model, updater: updater)
         }
     }
 }
