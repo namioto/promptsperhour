@@ -137,6 +137,10 @@ swift test
 
 `install.sh` builds the app, copies it to `/Applications/PromptsPerHour.app`, and launches it.
 
+### Release
+
+Bump the version in `Scripts/bundle.sh`, add a section to `CHANGELOG.md`, then run `Scripts/release.sh` on `main`. It builds the universal app, tags the release, uploads the zip to GitHub Releases, and opens and merges the cask update in the Homebrew tap. `Scripts/release.sh --local` builds the zip and a cask pointing at it, for testing without publishing.
+
 ### Project layout
 
 | Path | Contents |
