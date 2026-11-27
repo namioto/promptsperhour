@@ -1,4 +1,35 @@
+# Build output
 .build/
 build/
 .swiftpm/
 *.xcodeproj
+DerivedData/
+xcuserdata/
+
+# macOS
+.DS_Store
+
+# Local agent instructions
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+# Secrets and credentials
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.p8
+*.cer
+*.mobileprovision
+*.keychain
+*.keychain-db
+*secret*
+*credential*
+.netrc
+
+# Release signing material (Sparkle EdDSA keys, notarization API keys)
+*_ed25519*
+AuthKey_*.p8
