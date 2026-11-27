@@ -17,12 +17,25 @@ public struct HookInstaller {
         return dir.appendingPathComponent("settings.json")
     }
 
-    public var command: String { "'\(executablePath)' hook" }
+    /// Exits 0 without running anything once the app is gone (e.g. moved to the Trash)
+    public var command: String { "[ ! -x '\(executablePath)' ] || '\(executablePath)' hook" }
 
-    /// Whether a hook was added by this app, regardless of install path
+    /// Whether a hook was added by this app, regardless of install path or command form
     static func isOurs(_ hook: Any) -> Bool {
         guard let cmd = (hook as? [String: Any])?["command"] as? String else { return false }
         return cmd.hasSuffix("/pph' hook")
+    }
+
+    /// Whether our hook is registered with exactly the current path and command form
+    public func isCurrent() -> Bool {
+        guard let hooks = (try? loadSettings())?["hooks"] as? [String: Any] else { return false }
+        return EventName.collected.allSatisfy { name in
+            (hooks[name] as? [Any] ?? []).contains { group in
+                ((group as? [String: Any])?["hooks"] as? [Any] ?? []).contains {
+                    ($0 as? [String: Any])?["command"] as? String == command
+                }
+            }
+        }
     }
 
     public func install() throws {

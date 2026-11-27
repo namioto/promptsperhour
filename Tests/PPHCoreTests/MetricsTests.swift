@@ -204,3 +204,47 @@ func scoreAddsLogSessionBonus(pph: Int, sessions: Int, expected: Double) {
     let day = Metrics.periodStats(events: prompts, period: .day, samples: samples, now: now)
     #expect(day.peakScore == 64)
 }
+
+@Test func hookCommandIsNoOpWhenAppIsGone() throws {
+    let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+    let marker = dir.appendingPathComponent("ran")
+    let pph = dir.appendingPathComponent("pph")
+    func run(_ command: String) throws -> Int32 {
+        let p = Process()
+        p.executableURL = URL(fileURLWithPath: "/bin/sh")
+        p.arguments = ["-c", command]
+        try p.run()
+        p.waitUntilExit()
+        return p.terminationStatus
+    }
+    let installer = HookInstaller(settingsURL: dir.appendingPathComponent("settings.json"), executablePath: pph.path)
+
+    // Missing binary: succeeds silently
+    #expect(try run(installer.command) == 0)
+    #expect(!FileManager.default.fileExists(atPath: marker.path))
+
+    // Present binary: runs with the hook argument
+    try Data("#!/bin/sh\n[ \"$1\" = hook ] && touch '\(marker.path)'\n".utf8).write(to: pph)
+    try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: pph.path)
+    #expect(try run(installer.command) == 0)
+    #expect(FileManager.default.fileExists(atPath: marker.path))
+}
+
+@Test func installerReplacesLegacyCommandAndDetectsCurrent() throws {
+    let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+    let url = dir.appendingPathComponent("settings.json")
+    let legacy = #"{"hooks":{"UserPromptSubmit":[{"hooks":[{"type":"command","command":"'/old/pph' hook","async":true}]}]}}"#
+    try Data(legacy.utf8).write(to: url)
+
+    let installer = HookInstaller(settingsURL: url, executablePath: "/new/pph")
+    #expect(installer.isInstalled())
+    #expect(!installer.isCurrent())
+    try installer.install()
+    #expect(installer.isCurrent())
+    let groups = try #require((try installer.loadSettings()["hooks"] as? [String: Any])?["UserPromptSubmit"] as? [Any])
+    #expect(groups.count == 1)
+    // A moved app is no longer current
+    #expect(!HookInstaller(settingsURL: url, executablePath: "/moved/pph").isCurrent())
+}

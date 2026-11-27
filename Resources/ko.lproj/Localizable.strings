@@ -43,9 +43,10 @@
 "Hooks not installed" = "Hook 설치 안 됨";
 "Install hooks" = "Hook 설치";
 "Reinstall hooks" = "Hook 다시 설치";
-"Adds one async hook to ~/.claude/settings.json and keeps a backup of the original." = "~/.claude/settings.json에 async hook 1개를 추가하고 원본은 백업해 둡니다.";
+"Adds one async hook to ~/.claude/settings.json on first launch and keeps a backup of the original. Without it, nothing is counted." = "처음 실행할 때 ~/.claude/settings.json에 async hook 1개를 추가하고 원본은 백업해 둡니다. hook이 없으면 아무것도 집계되지 않습니다.";
 "About" = "정보";
 "Version" = "버전";
 "Sessions you prompt today appear here" = "오늘 프롬프트를 보낸 세션이 여기에 표시됩니다";
 "Peak PPH" = "최대 PPH";
 "PPH (Prompts Per Hour)" = "PPH (시간당 프롬프트 수)";
+"Remove hooks" = "Hook 제거";
