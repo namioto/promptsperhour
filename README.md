@@ -23,19 +23,9 @@ Requires macOS 14 or later and Claude Code.
 
 ### Homebrew
 
-Coming soon.
+Coming soon. Until then, you can [build from source](#build-from-source).
 
-### Build from source
-
-Requires the Swift 6 toolchain (Xcode Command Line Tools are enough).
-
-```bash
-git clone https://github.com/namioto/promptsperhour.git
-cd promptsperhour
-./Scripts/install.sh
-```
-
-`install.sh` builds the app, copies it to `/Applications/PromptsPerHour.app`, registers the Claude Code hook, and launches it. On first launch the app adds itself to your login items; you can turn this off in Settings.
+On first launch the app registers its Claude Code hook and adds itself to your login items; you can change both in Settings.
 
 ## What it shows
 
@@ -66,9 +56,10 @@ Subagents are left out: the agent usually decides to spawn them on its own, and 
 
 ## Privacy
 
+- On first launch, PromptsPerHour adds one async `UserPromptSubmit` hook to `~/.claude/settings.json`, after backing the file up. You can remove it in Settings.
 - Prompt text is never stored. Only metadata is recorded: timestamp, event name, session ID, working directory, and session title.
 - Everything stays on your Mac. The app makes no network requests.
-- One async hook, which prints nothing, so Claude Code is never slowed down.
+- The hook prints nothing, so Claude Code is never slowed down.
 
 ## Only your prompts count
 
@@ -76,12 +67,34 @@ Claude Code also submits prompts on its own: scheduled tasks (`/loop`), backgrou
 
 ## How it works
 
-1. **Hook**: PromptsPerHour registers one async `UserPromptSubmit` command hook in `~/.claude/settings.json`. It runs the bundled `pph` CLI, which appends one line to `~/Library/Application Support/PPH/events.jsonl`.
+1. **Hook**: on every launch, the app checks that its async `UserPromptSubmit` hook in `~/.claude/settings.json` points at the current app location, and fixes it after an update or a move. The hook runs the bundled `pph` CLI, which appends one line to `~/Library/Application Support/PPH/events.jsonl`. If the app has been deleted, the hook does nothing.
 2. **Prompt origin**: hook input has no origin field, so the CLI looks up the prompt's `turnOrigin` in the session transcript using `prompt_id`. Only `human` prompts count toward PPH.
 3. **Session state**: the app reads `~/.claude/sessions/<pid>.json`, which Claude Code keeps for each running session, to tell whether a session is open and whether the agent is busy.
 4. **Dashboard**: the menu bar app recalculates every 2 seconds and records the active session count and AI Intensity once a minute, for the 60-minute average and the per-period peaks.
 
 Your existing `settings.json` is backed up to `settings.json.pph-backup` before any change. The hook added by PromptsPerHour is identified by its command path, so your other hooks are left alone.
+
+### Manual setup
+
+To manage the hook yourself, remove it in Settings so the app stops adding it, then add this to `~/.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "async": true,
+            "command": "[ ! -x '/Applications/PromptsPerHour.app/Contents/Helpers/pph' ] || '/Applications/PromptsPerHour.app/Contents/Helpers/pph' hook"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
 
 ### Limitations
 
@@ -94,7 +107,7 @@ The `pph` CLI ships inside the app bundle at `PromptsPerHour.app/Contents/Helper
 | Command | Description |
 |---|---|
 | `pph stats` | Print current metrics and sessions |
-| `pph install` | Register the hook (re-run after moving the app) |
+| `pph install` | Register the hook (the app also does this on launch) |
 | `pph uninstall` | Remove only the hook added by PromptsPerHour |
 | `pph hook` | Hook entry point (called by Claude Code) |
 
@@ -107,12 +120,24 @@ rm -rf /Applications/PromptsPerHour.app
 rm -rf ~/Library/Application\ Support/PPH   # optional: recorded data
 ```
 
+If you simply move the app to the Trash, the hook stays in `settings.json` but does nothing. Run `pph uninstall` first to remove it as well.
+
 ## Development
 
+### Build from source
+
+Requires the Swift 6 toolchain (Xcode Command Line Tools are enough).
+
 ```bash
+git clone https://github.com/namioto/promptsperhour.git
+cd promptsperhour
 swift test
 ./Scripts/install.sh
 ```
+
+`install.sh` builds the app, copies it to `/Applications/PromptsPerHour.app`, and launches it.
+
+### Project layout
 
 | Path | Contents |
 |---|---|
@@ -122,6 +147,10 @@ swift test
 | `Resources` | App icon and translations (`en.lproj`, `ko.lproj`) |
 | `Scripts` | Bundling, install, and icon generation |
 | `docs` | Scoring rationale and README images |
+
+## Disclaimer
+
+PromptsPerHour is an independent project. It is not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.
 
 ## License
 
