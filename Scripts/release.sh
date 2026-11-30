@@ -16,11 +16,10 @@ ZIP="build/PromptsPerHour-$VERSION.zip"
 LOCAL=false
 [ "${1:-}" = "--local" ] && LOCAL=true
 
-# Release notes: the section for this version in CHANGELOG.md
-NOTES=$(awk -v v="## $VERSION" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md)
-[ -n "${NOTES//[[:space:]]/}" ] || { echo "CHANGELOG.md has no section for $VERSION" >&2; exit 1; }
-
 if ! $LOCAL; then
+  # Release notes: the section for this version in CHANGELOG.md
+  NOTES=$(awk -v v="## $VERSION" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md)
+  [ -n "${NOTES//[[:space:]]/}" ] || { echo "CHANGELOG.md has no section for $VERSION" >&2; exit 1; }
   [ "$(git branch --show-current)" = main ] || { echo "release from main" >&2; exit 1; }
   [ -z "$(git status --porcelain)" ] || { echo "working tree is not clean" >&2; exit 1; }
   git fetch -q origin
