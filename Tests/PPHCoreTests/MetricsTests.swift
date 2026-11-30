@@ -257,13 +257,11 @@ func updateVersionComparison(candidate: String, current: String, newer: Bool) {
     #expect(UpdateCheck.isNewer(candidate, than: current) == newer)
 }
 
-@Test func parseLatestReleaseSkipsPrereleasesAndOddTags() {
-    func json(_ tag: String, prerelease: Bool = false) -> Data {
-        Data(#"{"tag_name":"\#(tag)","html_url":"https://example.com/r","draft":false,"prerelease":\#(prerelease)}"#.utf8)
-    }
-    #expect(UpdateCheck.parseLatest(json("v0.2.0"))?.version == "0.2.0")
-    #expect(UpdateCheck.parseLatest(json("0.3.1"))?.version == "0.3.1")
-    #expect(UpdateCheck.parseLatest(json("v0.2.0-beta.1")) == nil)
-    #expect(UpdateCheck.parseLatest(json("v0.2.0", prerelease: true)) == nil)
-    #expect(UpdateCheck.parseLatest(Data("{}".utf8)) == nil)
+@Test func parseReleasePageReadsTagFromRedirect() {
+    func url(_ s: String) -> URL { URL(string: "https://github.com/namioto/promptsperhour" + s)! }
+    #expect(UpdateCheck.parseReleasePage(url("/releases/tag/v0.2.0"))?.version == "0.2.0")
+    #expect(UpdateCheck.parseReleasePage(url("/releases/tag/0.3.1"))?.version == "0.3.1")
+    #expect(UpdateCheck.parseReleasePage(url("/releases/tag/v0.2.0-beta.1")) == nil)
+    // No release yet: GitHub redirects to the release list
+    #expect(UpdateCheck.parseReleasePage(url("/releases")) == nil)
 }
