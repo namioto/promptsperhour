@@ -5,6 +5,7 @@ A macOS menu bar app that shows how actively you are driving Claude Code, in rea
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-111?style=flat-square)
 ![Swift 6](https://img.shields.io/badge/Swift-6-F05138?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
+[![Release](https://img.shields.io/github/v/release/namioto/promptsperhour?style=flat-square)](https://github.com/namioto/promptsperhour/releases/latest)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/dashboard-dark.png">
@@ -23,7 +24,11 @@ Requires macOS 14 or later and Claude Code.
 
 ### Homebrew
 
-Coming soon. Until then, you can [build from source](#build-from-source).
+```bash
+brew install --cask namioto/tap/promptsperhour
+```
+
+Then open PromptsPerHour from Applications. You can also [build from source](#build-from-source).
 
 When a new version is out, the dashboard shows an update button. For Homebrew installs it runs `brew upgrade --cask promptsperhour` and reopens the app; otherwise it opens the release page.
 
