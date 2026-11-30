@@ -122,7 +122,7 @@ rm -rf /Applications/PromptsPerHour.app
 rm -rf ~/Library/Application\ Support/PPH   # optional: recorded data
 ```
 
-If you simply move the app to the Trash, the hook stays in `settings.json` but does nothing. Run `pph uninstall` first to remove it as well.
+If you simply move the app to the Trash or run `brew uninstall`, the hook stays in `settings.json` but does nothing. Run `pph uninstall` first to remove it as well. `brew uninstall --zap` also deletes the recorded data, settings, and the `settings.json` backup.
 
 ## Development
 
