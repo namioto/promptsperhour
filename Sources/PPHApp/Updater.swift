@@ -57,12 +57,13 @@ final class Updater {
         guard state != .checking, state != .updating else { return }
         state = .checking
         var request = URLRequest(url: UpdateCheck.latestReleaseURL)
-        request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
+        request.httpMethod = "HEAD"
         request.timeoutInterval = 15
         guard
-            let (data, response) = try? await URLSession.shared.data(for: request),
+            let (_, response) = try? await URLSession.shared.data(for: request),
             (response as? HTTPURLResponse)?.statusCode == 200,
-            let release = UpdateCheck.parseLatest(data)
+            let finalURL = response.url,
+            let release = UpdateCheck.parseReleasePage(finalURL)
         else {
             state = .failed
             return

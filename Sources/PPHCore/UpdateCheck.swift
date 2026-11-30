@@ -1,6 +1,6 @@
 import Foundation
 
-/// Latest release as reported by the GitHub API
+/// Latest published release
 public struct ReleaseInfo: Equatable, Sendable {
     public var version: String
     public var pageURL: URL
@@ -12,19 +12,17 @@ public struct ReleaseInfo: Equatable, Sendable {
 }
 
 public enum UpdateCheck {
-    public static let latestReleaseURL = URL(string: "https://api.github.com/repos/namioto/promptsperhour/releases/latest")!
+    /// Web URL that redirects to the newest non-prerelease release; unlike the REST API,
+    /// it has no per-IP rate limit, which shared office networks exhaust quickly
+    public static let latestReleaseURL = URL(string: "https://github.com/namioto/promptsperhour/releases/latest")!
     public static let caskName = "promptsperhour"
 
-    /// Parses `tag_name` (e.g. "v1.2.0") and `html_url`; nil for drafts, prereleases, or other tags
-    public static func parseLatest(_ data: Data) -> ReleaseInfo? {
-        guard
-            let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-            let tag = obj["tag_name"] as? String,
-            let page = (obj["html_url"] as? String).flatMap(URL.init(string:)),
-            obj["draft"] as? Bool != true, obj["prerelease"] as? Bool != true,
-            let version = normalized(tag)
+    /// Reads the version from the redirect target ".../releases/tag/v1.2.0"; nil without a release
+    public static func parseReleasePage(_ url: URL) -> ReleaseInfo? {
+        let parts = url.pathComponents
+        guard parts.count >= 2, parts[parts.count - 2] == "tag", let version = normalized(parts[parts.count - 1])
         else { return nil }
-        return ReleaseInfo(version: version, pageURL: page)
+        return ReleaseInfo(version: version, pageURL: url)
     }
 
     /// "v1.2.3" or "1.2.3" → "1.2.3"; nil unless it is plain MAJOR.MINOR.PATCH
