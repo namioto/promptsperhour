@@ -65,3 +65,7 @@
 "Couldn't check for updates" = "업데이트를 확인하지 못했습니다";
 "Version %@" = "버전 %@";
 "Asks GitHub once a day for the latest version number. Nothing else is sent." = "하루 한 번 GitHub에 최신 버전 번호만 물어봅니다. 다른 정보는 보내지 않습니다.";
+"Prompts %lld" = "프롬프트 %lld";
+"Working" = "작업 중";
+"Recent" = "최근 입력";
+"Idle" = "쉬는 중";
