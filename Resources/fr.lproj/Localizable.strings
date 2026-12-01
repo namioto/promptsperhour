@@ -29,6 +29,7 @@
 "Allow it in System Settings > General > Login Items" = "Autorisez-le dans Réglages Système > Général > Ouverture";
 "Language" = "Langue";
 "System" = "Système";
+"PromptsPerHour Settings" = "Réglages de PromptsPerHour";
 "Settings" = "Réglages";
 "General" = "Général";
 "Hooks" = "Hooks";

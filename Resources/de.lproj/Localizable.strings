@@ -29,6 +29,7 @@
 "Allow it in System Settings > General > Login Items" = "Erlaube es unter Systemeinstellungen > Allgemein > Anmeldeobjekte";
 "Language" = "Sprache";
 "System" = "System";
+"PromptsPerHour Settings" = "PromptsPerHour-Einstellungen";
 "Settings" = "Einstellungen";
 "General" = "Allgemein";
 "Hooks" = "Hooks";

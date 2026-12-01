@@ -35,6 +35,7 @@
 "System" = "시스템";
 
 /* Settings */
+"PromptsPerHour Settings" = "PromptsPerHour 설정";
 "Settings" = "설정";
 "General" = "일반";
 "Hooks" = "Hook";
