@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Hover over the trend and period charts to see the time and value at that point
+- Legend for the session dot colors
+
 ## 0.1.0
 
 First release.

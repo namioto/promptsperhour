@@ -7,6 +7,10 @@ struct DashboardView: View {
     let updater: Updater
     private var s: MetricsSnapshot { model.snapshot }
 
+    /// Hovered x positions for the chart tooltips
+    @State private var hoveredTrendTime: Date?
+    @State private var hoveredBucketTime: Date?
+
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             header
@@ -99,12 +103,28 @@ struct DashboardView: View {
     private var trendChart: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text("PPH, last \(MetricsConfig().trendMinutes / 60) hours").font(.caption).foregroundStyle(.secondary)
-            Chart(s.trend) { point in
-                AreaMark(x: .value("Time", point.time), y: .value("PPH", point.pph))
-                    .foregroundStyle(.tint.opacity(0.15))
-                LineMark(x: .value("Time", point.time), y: .value("PPH", point.pph))
-                    .foregroundStyle(.tint)
+            Chart {
+                ForEach(s.trend) { point in
+                    AreaMark(x: .value("Time", point.time), y: .value("PPH", point.pph))
+                        .foregroundStyle(.tint.opacity(0.15))
+                    LineMark(x: .value("Time", point.time), y: .value("PPH", point.pph))
+                        .foregroundStyle(.tint)
+                }
+                if let point = hoveredTrendPoint {
+                    RuleMark(x: .value("Time", point.time))
+                        .foregroundStyle(.secondary.opacity(0.5))
+                    PointMark(x: .value("Time", point.time), y: .value("PPH", point.pph))
+                        .foregroundStyle(.tint)
+                        .annotation(position: .top, spacing: 4, overflowResolution: .init(x: .fit(to: .chart), y: .fit(to: .chart))) {
+                            ChartTooltip {
+                                Text(point.time, format: .dateTime.hour().minute())
+                            } value: {
+                                Text("PPH \(point.pph)")
+                            }
+                        }
+                }
             }
+            .chartXSelection(value: $hoveredTrendTime)
             .chartXAxis {
                 AxisMarks(values: .stride(by: .minute, count: 30)) {
                     AxisGridLine()
@@ -113,6 +133,18 @@ struct DashboardView: View {
             }
             .frame(height: 90)
         }
+    }
+
+    /// Trend point closest to the hovered time
+    private var hoveredTrendPoint: TrendPoint? {
+        guard let t = hoveredTrendTime else { return nil }
+        return s.trend.min { abs($0.time.timeIntervalSince(t)) < abs($1.time.timeIntervalSince(t)) }
+    }
+
+    /// Bucket that contains the hovered time
+    private func hoveredBucket(in p: PeriodStats) -> Bucket? {
+        guard let t = hoveredBucketTime else { return nil }
+        return p.buckets.last { $0.start <= t }
     }
 
     private var periodSection: some View {
@@ -135,13 +167,32 @@ struct DashboardView: View {
                 }
             }
 
-            Chart(p.buckets) { b in
-                BarMark(
-                    x: .value("Period", b.start, unit: p.period.bucketComponent),
-                    y: .value("Prompts", b.prompts)
-                )
-                .foregroundStyle(.tint)
+            Chart {
+                let hovered = hoveredBucket(in: p)
+                ForEach(p.buckets) { b in
+                    BarMark(
+                        x: .value("Period", b.start, unit: p.period.bucketComponent),
+                        y: .value("Prompts", b.prompts)
+                    )
+                    .foregroundStyle(.tint.opacity(hovered == nil || hovered == b ? 1 : 0.45))
+                }
+                if let b = hovered {
+                    RuleMark(x: .value("Period", b.start, unit: p.period.bucketComponent))
+                        .foregroundStyle(.clear)
+                        .annotation(position: .top, spacing: 0, overflowResolution: .init(x: .fit(to: .chart), y: .fit(to: .chart))) {
+                            ChartTooltip {
+                                switch p.period {
+                                case .day: Text(b.start, format: .dateTime.hour())
+                                case .week: Text(b.start, format: .dateTime.weekday(.wide))
+                                case .month: Text(b.start, format: .dateTime.month().day())
+                                }
+                            } value: {
+                                Text("Prompts \(b.prompts)")
+                            }
+                        }
+                }
             }
+            .chartXSelection(value: $hoveredBucketTime)
             .chartXAxis {
                 switch p.period {
                 case .day:
@@ -169,7 +220,14 @@ struct DashboardView: View {
     private var sessionList: some View {
         let shown = s.sessions.filter { $0.isActive || $0.promptsToday > 0 }
         return VStack(alignment: .leading, spacing: 4) {
-            Text("Sessions (60 min / today)").font(.caption).foregroundStyle(.secondary)
+            HStack {
+                Text("Sessions (60 min / today)")
+                Spacer()
+                LegendDot(color: .green, label: "Working")
+                LegendDot(color: .yellow, label: "Recent")
+                LegendDot(color: .gray.opacity(0.4), label: "Idle")
+            }
+            .font(.caption).foregroundStyle(.secondary)
             VStack(alignment: .leading, spacing: 4) {
                 if shown.isEmpty {
                     Text("Sessions you prompt today appear here").font(.callout).foregroundStyle(.secondary)
@@ -260,6 +318,37 @@ private struct SettingsButton: View {
         .buttonStyle(.borderless)
         .keyboardShortcut(",", modifiers: .command)
         .help(Text("Settings"))
+    }
+}
+
+/// Session list legend entry: dot color and its meaning
+private struct LegendDot: View {
+    let color: Color
+    let label: LocalizedStringKey
+
+    var body: some View {
+        HStack(spacing: 3) {
+            Circle().fill(color).frame(width: 6, height: 6)
+            Text(label).font(.caption2)
+        }
+    }
+}
+
+/// Two-line chart tooltip: when on top, value below
+private struct ChartTooltip<When: View, Value: View>: View {
+    @ViewBuilder let when: When
+    @ViewBuilder let value: Value
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 1) {
+            when.font(.caption2).foregroundStyle(.secondary)
+            value.font(.caption.weight(.semibold)).monospacedDigit()
+        }
+        .fixedSize()
+        .padding(.horizontal, 7)
+        .padding(.vertical, 4)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 6))
+        .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(.separator))
     }
 }
 
