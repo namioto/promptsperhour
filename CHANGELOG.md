@@ -5,6 +5,7 @@
 - Hover over the trend and period charts to see the time and value at that point
 - Legend for the session dot colors
 - Chart axis labels follow the in-app language
+- Japanese, Chinese (Simplified and Traditional), Spanish, Portuguese (Brazil), German, and French
 
 ## 0.1.0
 

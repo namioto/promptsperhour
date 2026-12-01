@@ -1,0 +1,71 @@
+/* Dashboard */
+"Prompts you sent in the last 60 minutes, across all sessions" = "最近 60 分钟内你在所有会话中亲自发送的提示数";
+"= %lld prompts" = "= %lld 次";
+"Excludes automated prompts and prompts inside subagents" = "不含自动提示和子代理内的提示";
+"S  Active sessions (60 min avg)" = "S 60 分钟平均活跃会话";
+"%@ (now %lld)" = "%1$@ (当前 %2$lld)";
+"Multi-session bonus" = "多会话加成";
+"Active session: the agent is working, or you sent a prompt in the last %lld minutes. S averages samples over the last 60 minutes, skipping time the app was not running." = "活跃会话: AI 正在工作，或最近 %lld 分钟内有输入的会话。S 是最近 60 分钟记录的平均值，不含应用未运行的时间";
+"Prompts today" = "今日提示";
+"Active sessions" = "活跃会话";
+"Open sessions" = "打开的会话";
+"PPH, last %lld hours" = "最近 %lld 小时 PPH";
+"Time" = "时间";
+"Period" = "期间";
+"Prompts" = "提示";
+"Peak Intensity" = "最高 Intensity";
+"Sessions" = "会话";
+"Sessions (60 min / today)" = "会话 (60 分钟 / 今日)";
+"Hooks connected" = "Hook 已连接";
+"Install Claude Code hooks" = "安装 Claude Code Hook";
+"Run `pph install` to set up hooks" = "运行 `pph install` 安装 Hook";
+"Launch at login" = "登录时启动";
+"Quit" = "退出";
+
+/* Periods */
+"Today" = "今日";
+"This week" = "本周";
+"This month" = "本月";
+
+/* Messages */
+"Failed to register hooks: %@" = "Hook 注册失败: %@";
+"Failed to change login item: %@" = "登录项更改失败: %@";
+"Allow it in System Settings > General > Login Items" = "请在系统设置 > 通用 > 登录项中允许";
+"Language" = "语言";
+"System" = "系统";
+
+/* Settings */
+"Settings" = "设置";
+"General" = "通用";
+"Hooks" = "Hook";
+"Connected" = "已连接";
+"Not installed" = "未安装";
+"Hooks not installed" = "Hook 未安装";
+"Install hooks" = "安装 Hook";
+"Reinstall hooks" = "重新安装 Hook";
+"Adds one async hook to ~/.claude/settings.json on first launch and keeps a backup of the original. Without it, nothing is counted." = "首次启动时向 ~/.claude/settings.json 添加一个 async hook，并备份原文件。没有 hook 就不会统计任何数据。";
+"About" = "关于";
+"Version" = "版本";
+"Sessions you prompt today appear here" = "今天发送过提示的会话会显示在这里";
+"Peak PPH" = "最高 PPH";
+"PPH (Prompts Per Hour)" = "PPH (每小时提示数)";
+"Remove hooks" = "移除 Hook";
+
+/* Updates */
+"Updating…" = "正在更新…";
+"Update to %@" = "更新到 %@";
+"Download %@" = "下载 %@";
+"Updates" = "更新";
+"Check for updates automatically" = "自动检查更新";
+"Check now" = "立即检查";
+"Checking…" = "正在检查…";
+"You're up to date" = "已是最新版本";
+"A new version is available" = "有新版本可用";
+"Updating with Homebrew" = "正在通过 Homebrew 更新";
+"Couldn't check for updates" = "无法检查更新";
+"Version %@" = "版本 %@";
+"Asks GitHub once a day for the latest version number. Nothing else is sent." = "每天向 GitHub 查询一次最新版本号，不发送其他任何信息。";
+"Prompts %lld" = "提示 %lld";
+"Working" = "工作中";
+"Recent" = "最近输入";
+"Idle" = "空闲";

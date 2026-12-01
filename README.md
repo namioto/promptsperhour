@@ -45,7 +45,7 @@ On first launch the app registers its Claude Code hook and adds itself to your l
 | **Open sessions** | Claude Code sessions currently running |
 | **Today / This week / This month** | Prompts, peak PPH, peak AI Intensity, and sessions per period |
 
-Click PPH or AI Intensity in the dashboard to see how the current value was calculated. The app is available in English and Korean; pick a language in Settings.
+Click PPH or AI Intensity in the dashboard to see how the current value was calculated. The app is available in English, Korean, Japanese, Chinese (Simplified and Traditional), Spanish, Portuguese (Brazil), German, and French; pick a language in Settings.
 
 <img src="docs/images/explanation.png" width="640" alt="Popovers explaining the PPH count and the AI Intensity calculation">
 
@@ -155,7 +155,7 @@ Changes collect under `## Unreleased` in `CHANGELOG.md`. To release, open a PR t
 | `Sources/PPHCore` | Event model, JSONL stores, metrics, hook installer, session reader |
 | `Sources/pph` | Hook entry point and CLI |
 | `Sources/PPHApp` | SwiftUI menu bar dashboard and settings |
-| `Resources` | App icon and translations (`en.lproj`, `ko.lproj`) |
+| `Resources` | App icon and translations (`*.lproj`) |
 | `Scripts` | Bundling, install, and icon generation |
 | `docs` | Scoring rationale and README images |
 

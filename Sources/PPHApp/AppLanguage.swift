@@ -2,7 +2,9 @@ import Foundation
 
 /// UI language choice, applied through the SwiftUI locale without a restart
 enum AppLanguage: String, CaseIterable, Identifiable {
-    case system, en, ko
+    case system, en, ko, ja
+    case zhHans = "zh-Hans", zhHant = "zh-Hant"
+    case es, ptBR = "pt-BR", de, fr
 
     private static let defaultsKey = "appLanguage"
 
@@ -18,11 +20,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
 
     /// Locale for string lookup; for system, the bundled localization matching macOS preferred languages
     var locale: Locale {
-        switch self {
-        case .system: Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en")
-        case .en: Locale(identifier: "en")
-        case .ko: Locale(identifier: "ko")
-        }
+        Locale(identifier: self == .system ? Bundle.main.preferredLocalizations.first ?? "en" : rawValue)
     }
 
     /// Picker label; each language is named in itself
@@ -31,6 +29,13 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         case .system: "System"
         case .en: "English"
         case .ko: "한국어"
+        case .ja: "日本語"
+        case .zhHans: "简体中文"
+        case .zhHant: "繁體中文"
+        case .es: "Español"
+        case .ptBR: "Português (Brasil)"
+        case .de: "Deutsch"
+        case .fr: "Français"
         }
     }
 }

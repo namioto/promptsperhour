@@ -1,0 +1,71 @@
+/* Dashboard */
+"Prompts you sent in the last 60 minutes, across all sessions" = "直近60分間に全セッションで自分が送ったプロンプト数";
+"= %lld prompts" = "= %lld回";
+"Excludes automated prompts and prompts inside subagents" = "自動プロンプトとサブエージェント内のプロンプトは除外";
+"S  Active sessions (60 min avg)" = "S 60分平均稼働セッション";
+"%@ (now %lld)" = "%1$@ (現在 %2$lld)";
+"Multi-session bonus" = "マルチセッション加算";
+"Active session: the agent is working, or you sent a prompt in the last %lld minutes. S averages samples over the last 60 minutes, skipping time the app was not running." = "稼働セッション: AIが作業中か、直近%lld分以内に入力したセッション。Sは直近60分間の記録の平均で、アプリが起動していなかった時間は含みません";
+"Prompts today" = "今日のプロンプト";
+"Active sessions" = "稼働セッション";
+"Open sessions" = "開いたセッション";
+"PPH, last %lld hours" = "直近%lld時間のPPH";
+"Time" = "時刻";
+"Period" = "期間";
+"Prompts" = "プロンプト";
+"Peak Intensity" = "最大 Intensity";
+"Sessions" = "セッション";
+"Sessions (60 min / today)" = "セッション (60分 / 今日)";
+"Hooks connected" = "Hook 接続済み";
+"Install Claude Code hooks" = "Claude Code Hook をインストール";
+"Run `pph install` to set up hooks" = "`pph install` で Hook をインストール";
+"Launch at login" = "ログイン時に起動";
+"Quit" = "終了";
+
+/* Periods */
+"Today" = "今日";
+"This week" = "今週";
+"This month" = "今月";
+
+/* Messages */
+"Failed to register hooks: %@" = "Hook の登録に失敗: %@";
+"Failed to change login item: %@" = "ログイン項目の変更に失敗: %@";
+"Allow it in System Settings > General > Login Items" = "システム設定 > 一般 > ログイン項目で許可してください";
+"Language" = "言語";
+"System" = "システム";
+
+/* Settings */
+"Settings" = "設定";
+"General" = "一般";
+"Hooks" = "Hook";
+"Connected" = "接続済み";
+"Not installed" = "未インストール";
+"Hooks not installed" = "Hook 未インストール";
+"Install hooks" = "Hook をインストール";
+"Reinstall hooks" = "Hook を再インストール";
+"Adds one async hook to ~/.claude/settings.json on first launch and keeps a backup of the original. Without it, nothing is counted." = "初回起動時に ~/.claude/settings.json に async hook を1つ追加し、元のファイルはバックアップします。hook がないと何も集計されません。";
+"About" = "情報";
+"Version" = "バージョン";
+"Sessions you prompt today appear here" = "今日プロンプトを送ったセッションがここに表示されます";
+"Peak PPH" = "最大 PPH";
+"PPH (Prompts Per Hour)" = "PPH (1時間あたりのプロンプト数)";
+"Remove hooks" = "Hook を削除";
+
+/* Updates */
+"Updating…" = "アップデート中…";
+"Update to %@" = "%@ にアップデート";
+"Download %@" = "%@ をダウンロード";
+"Updates" = "アップデート";
+"Check for updates automatically" = "自動的にアップデートを確認";
+"Check now" = "今すぐ確認";
+"Checking…" = "確認中…";
+"You're up to date" = "最新バージョンです";
+"A new version is available" = "新しいバージョンがあります";
+"Updating with Homebrew" = "Homebrew でアップデート中";
+"Couldn't check for updates" = "アップデートを確認できませんでした";
+"Version %@" = "バージョン %@";
+"Asks GitHub once a day for the latest version number. Nothing else is sent." = "1日1回、GitHub に最新のバージョン番号だけを問い合わせます。ほかの情報は送信しません。";
+"Prompts %lld" = "プロンプト %lld";
+"Working" = "作業中";
+"Recent" = "最近入力";
+"Idle" = "待機中";
