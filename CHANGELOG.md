@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - Hover over the trend and period charts to see the time and value at that point
 - Legend for the session dot colors
