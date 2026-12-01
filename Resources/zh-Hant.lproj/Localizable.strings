@@ -29,6 +29,7 @@
 "Allow it in System Settings > General > Login Items" = "請在系統設定 > 一般 > 登入項目中允許";
 "Language" = "語言";
 "System" = "系統";
+"PromptsPerHour Settings" = "PromptsPerHour 設定";
 "Settings" = "設定";
 "General" = "一般";
 "Hooks" = "Hook";

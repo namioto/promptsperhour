@@ -23,6 +23,12 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         Locale(identifier: self == .system ? Bundle.main.preferredLocalizations.first ?? "en" : rawValue)
     }
 
+    /// String from this language's table, for AppKit text that ignores the SwiftUI locale
+    func localized(_ key: String) -> String {
+        let bundle = Bundle.main.path(forResource: locale.identifier, ofType: "lproj").flatMap(Bundle.init(path:)) ?? .main
+        return bundle.localizedString(forKey: key, value: nil, table: nil)
+    }
+
     /// Picker label; each language is named in itself
     var displayName: String {
         switch self {

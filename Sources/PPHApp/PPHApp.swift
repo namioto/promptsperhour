@@ -22,6 +22,7 @@ struct PPHApp: App {
 
         Settings {
             SettingsView(model: model, updater: updater)
+                .navigationTitle(model.language.localized("PromptsPerHour Settings"))
         }
     }
 }
