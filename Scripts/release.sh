@@ -46,13 +46,13 @@ cask "promptsperhour" do
   desc "Menu bar gauge of how actively you drive Claude Code"
   homepage "https://github.com/$REPO"
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "PromptsPerHour.app"
 
-  # Not notarized: drop the quarantine flag so the first launch is not blocked
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-cr", "#{appdir}/PromptsPerHour.app"]
+  # Not notarized: drops the quarantine flag in the staged copy before it moves, so the first launch is not blocked
+  preflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "."], chdir: "PromptsPerHour.app"
   end
 
   uninstall quit: "kr.co.dspia.pph"
