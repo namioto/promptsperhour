@@ -126,9 +126,9 @@ struct DashboardView: View {
             }
             .chartXSelection(value: $hoveredTrendTime)
             .chartXAxis {
-                AxisMarks(values: .stride(by: .minute, count: 30)) {
+                AxisMarks(values: .stride(by: .minute, count: 30)) { value in
                     AxisGridLine()
-                    AxisValueLabel(format: .dateTime.hour().minute())
+                    AxisValueLabel { DateLabel(value: value, format: .dateTime.hour().minute()) }
                 }
             }
             .frame(height: 90)
@@ -196,16 +196,16 @@ struct DashboardView: View {
             .chartXAxis {
                 switch p.period {
                 case .day:
-                    AxisMarks(values: .stride(by: .hour, count: 6)) {
-                        AxisValueLabel(format: .dateTime.hour())
+                    AxisMarks(values: .stride(by: .hour, count: 6)) { value in
+                        AxisValueLabel { DateLabel(value: value, format: .dateTime.hour()) }
                     }
                 case .week:
-                    AxisMarks(values: .stride(by: .day)) {
-                        AxisValueLabel(format: .dateTime.weekday(.narrow))
+                    AxisMarks(values: .stride(by: .day)) { value in
+                        AxisValueLabel { DateLabel(value: value, format: .dateTime.weekday(.narrow)) }
                     }
                 case .month:
-                    AxisMarks(values: .stride(by: .day, count: 7)) {
-                        AxisValueLabel(format: .dateTime.day())
+                    AxisMarks(values: .stride(by: .day, count: 7)) { value in
+                        AxisValueLabel { DateLabel(value: value, format: .dateTime.day()) }
                     }
                 }
             }
@@ -318,6 +318,17 @@ private struct SettingsButton: View {
         .buttonStyle(.borderless)
         .keyboardShortcut(",", modifiers: .command)
         .help(Text("Settings"))
+    }
+}
+
+/// Axis date label drawn with Text so it follows the in-app language;
+/// Charts' built-in date labels use the system language instead
+private struct DateLabel: View {
+    let value: AxisValue
+    let format: Date.FormatStyle
+
+    var body: some View {
+        if let date = value.as(Date.self) { Text(date, format: format) }
     }
 }
 
