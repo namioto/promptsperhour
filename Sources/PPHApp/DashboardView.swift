@@ -183,8 +183,7 @@ struct DashboardView: View {
                             ChartTooltip {
                                 switch p.period {
                                 case .day: Text(b.start, format: .dateTime.hour())
-                                case .week: Text(b.start, format: .dateTime.weekday(.wide))
-                                case .month: Text(b.start, format: .dateTime.month().day())
+                                case .last7, .last30: Text(b.start, format: .dateTime.month().day())
                                 }
                             } value: {
                                 Text("Prompts \(b.prompts)")
@@ -199,11 +198,11 @@ struct DashboardView: View {
                     AxisMarks(values: .stride(by: .hour, count: 6)) { value in
                         AxisValueLabel { DateLabel(value: value, format: .dateTime.hour()) }
                     }
-                case .week:
+                case .last7:
                     AxisMarks(values: .stride(by: .day)) { value in
-                        AxisValueLabel { DateLabel(value: value, format: .dateTime.weekday(.narrow)) }
+                        AxisValueLabel { DateLabel(value: value, format: .dateTime.day()) }
                     }
-                case .month:
+                case .last30:
                     AxisMarks(values: .stride(by: .day, count: 7)) { value in
                         AxisValueLabel { DateLabel(value: value, format: .dateTime.day()) }
                     }

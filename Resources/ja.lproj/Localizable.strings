@@ -24,8 +24,8 @@
 
 /* Periods */
 "Today" = "今日";
-"This week" = "今週";
-"This month" = "今月";
+"Last 7 days" = "過去7日間";
+"Last 30 days" = "過去30日間";
 
 /* Messages */
 "Failed to register hooks: %@" = "Hook の登録に失敗: %@";

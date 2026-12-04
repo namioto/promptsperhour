@@ -22,8 +22,8 @@
 "Launch at login" = "Abrir ao iniciar sessão";
 "Quit" = "Sair";
 "Today" = "Hoje";
-"This week" = "Esta semana";
-"This month" = "Este mês";
+"Last 7 days" = "7 dias";
+"Last 30 days" = "30 dias";
 "Failed to register hooks: %@" = "Falha ao registrar os hooks: %@";
 "Failed to change login item: %@" = "Falha ao alterar o item de início: %@";
 "Allow it in System Settings > General > Login Items" = "Permita em Ajustes do Sistema > Geral > Itens de Início";

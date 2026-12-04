@@ -1,7 +1,7 @@
 import Foundation
 
 public enum StatsPeriod: String, CaseIterable, Identifiable, Sendable {
-    case day, week, month
+    case day, last7, last30
 
     public var id: String { rawValue }
 
@@ -9,20 +9,21 @@ public enum StatsPeriod: String, CaseIterable, Identifiable, Sendable {
     public var titleKey: String {
         switch self {
         case .day: "Today"
-        case .week: "This week"
-        case .month: "This month"
+        case .last7: "Last 7 days"
+        case .last30: "Last 30 days"
         }
     }
 
-    var component: Calendar.Component {
+    /// Calendar days covered, ending with today
+    var days: Int {
         switch self {
-        case .day: .day
-        case .week: .weekOfYear
-        case .month: .month
+        case .day: 1
+        case .last7: 7
+        case .last30: 30
         }
     }
 
-    /// Bar granularity: hourly for a day, daily for a week or month
+    /// Bar granularity: hourly for a day, daily otherwise
     public var bucketComponent: Calendar.Component { self == .day ? .hour : .day }
 }
 
@@ -43,19 +44,14 @@ public struct PeriodStats: Equatable, Sendable {
 }
 
 extension Metrics {
-    /// Calendar with weeks starting on Monday
-    public static var statsCalendar: Calendar {
-        var c = Calendar.current
-        c.firstWeekday = 2
-        return c
-    }
-
     public static func periodStats(
         events: [HookEvent], period: StatsPeriod, samples: [ActivitySample] = [], now: Date = Date(),
-        config: MetricsConfig = .init(), calendar: Calendar = statsCalendar
+        config: MetricsConfig = .init(), calendar: Calendar = .current
     ) -> PeriodStats {
-        let interval = calendar.dateInterval(of: period.component, for: now)
-            ?? DateInterval(start: calendar.startOfDay(for: now), duration: 86_400)
+        let today = calendar.startOfDay(for: now)
+        let start = calendar.date(byAdding: .day, value: 1 - period.days, to: today) ?? today
+        let end = calendar.date(byAdding: .day, value: 1, to: today) ?? today.addingTimeInterval(86_400)
+        let interval = DateInterval(start: start, end: end)
         let inPeriod = events.filter { interval.contains($0.ts) && $0.ts <= now }
         let prompts = inPeriod.filter(\.isUserPrompt).sorted { $0.ts < $1.ts }
 

@@ -24,8 +24,8 @@
 
 /* Periods */
 "Today" = "오늘";
-"This week" = "이번 주";
-"This month" = "이번 달";
+"Last 7 days" = "최근 7일";
+"Last 30 days" = "최근 30일";
 
 /* Messages */
 "Failed to register hooks: %@" = "Hook 등록 실패: %@";
