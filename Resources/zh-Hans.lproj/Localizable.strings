@@ -24,8 +24,8 @@
 
 /* Periods */
 "Today" = "今日";
-"This week" = "本周";
-"This month" = "本月";
+"Last 7 days" = "最近 7 天";
+"Last 30 days" = "最近 30 天";
 
 /* Messages */
 "Failed to register hooks: %@" = "Hook 注册失败: %@";

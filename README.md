@@ -43,7 +43,7 @@ On first launch the app registers its Claude Code hook and adds itself to your l
 | **Peak PPH** | Highest PPH recorded |
 | **Active sessions** | Sessions where the agent is working right now, or where you sent a prompt in the last 10 minutes |
 | **Open sessions** | Claude Code sessions currently running |
-| **Today / This week / This month** | Prompts, peak PPH, peak AI Intensity, and sessions per period |
+| **Today / Last 7 days / Last 30 days** | Prompts, peak PPH, peak AI Intensity, and sessions per period |
 
 Click PPH or AI Intensity in the dashboard to see how the current value was calculated. The app is available in English, Korean, Japanese, Chinese (Simplified and Traditional), Spanish, Portuguese (Brazil), German, and French; pick a language in Settings.
 

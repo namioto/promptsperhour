@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Period stats show the last 7 and last 30 days instead of this week and this month
+
 ## 0.2.0
 
 - Hover over the trend and period charts to see the time and value at that point

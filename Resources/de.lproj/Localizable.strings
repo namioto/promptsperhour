@@ -22,8 +22,8 @@
 "Launch at login" = "Bei Anmeldung starten";
 "Quit" = "Beenden";
 "Today" = "Heute";
-"This week" = "Diese Woche";
-"This month" = "Dieser Monat";
+"Last 7 days" = "7 Tage";
+"Last 30 days" = "30 Tage";
 "Failed to register hooks: %@" = "Hooks konnten nicht registriert werden: %@";
 "Failed to change login item: %@" = "Anmeldeobjekt konnte nicht geändert werden: %@";
 "Allow it in System Settings > General > Login Items" = "Erlaube es unter Systemeinstellungen > Allgemein > Anmeldeobjekte";

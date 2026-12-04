@@ -22,8 +22,8 @@
 "Launch at login" = "登入時啟動";
 "Quit" = "結束";
 "Today" = "今日";
-"This week" = "本週";
-"This month" = "本月";
+"Last 7 days" = "最近 7 天";
+"Last 30 days" = "最近 30 天";
 "Failed to register hooks: %@" = "Hook 註冊失敗: %@";
 "Failed to change login item: %@" = "登入項目變更失敗: %@";
 "Allow it in System Settings > General > Login Items" = "請在系統設定 > 一般 > 登入項目中允許";

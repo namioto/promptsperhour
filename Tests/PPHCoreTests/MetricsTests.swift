@@ -130,7 +130,6 @@ func scoreAddsLogSessionBonus(pph: Int, sessions: Int, expected: Double) {
 @Test func periodStatsBucketsByHourAndDay() {
     var cal = Calendar(identifier: .gregorian)
     cal.timeZone = TimeZone(identifier: "UTC")!
-    cal.firstWeekday = 2
     // 2027-01-13 (Wed) 12:00 UTC
     let wed = Date(timeIntervalSince1970: 1_799_841_600)
     let events = [
@@ -145,15 +144,16 @@ func scoreAddsLogSessionBonus(pph: Int, sessions: Int, expected: Double) {
     #expect(day.buckets.count == 24)
     #expect(day.buckets[11].prompts == 2)
 
-    // Week starts Monday: the Sunday prompt (3 days ago) is excluded
-    let week = Metrics.periodStats(events: events, period: .week, now: wed, calendar: cal)
-    #expect(week.prompts == 3)
+    // Last 7 days ends with today; the prompt 3 days ago falls in the 4th bar from the end
+    let week = Metrics.periodStats(events: events, period: .last7, now: wed, calendar: cal)
+    #expect(week.prompts == 4)
     #expect(week.buckets.count == 7)
-    #expect(week.buckets.map(\.prompts) == [0, 1, 2, 0, 0, 0, 0])
+    #expect(week.buckets.map(\.prompts) == [0, 0, 0, 1, 0, 1, 2])
 
-    let month = Metrics.periodStats(events: events, period: .month, now: wed, calendar: cal)
+    let month = Metrics.periodStats(events: events, period: .last30, now: wed, calendar: cal)
     #expect(month.prompts == 4)
-    #expect(month.buckets.count == 31)
+    #expect(month.buckets.count == 30)
+    #expect(month.interval.start == cal.date(byAdding: .day, value: -29, to: cal.startOfDay(for: wed)))
 }
 
 @Test func automatedPromptsExcludedFromPPH() {
