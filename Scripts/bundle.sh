@@ -42,5 +42,7 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 </plist>
 PLIST
 
-codesign --force --deep --sign - "$APP"
+# Ad-hoc signing; a bundle-ID designated requirement instead of the per-build cdhash, so Homebrew sees the same signer across upgrades
+codesign --force --sign - "$APP/Contents/Helpers/pph"
+codesign --force --sign - -r='designated => identifier "kr.co.dspia.pph"' "$APP"
 echo "$APP"
