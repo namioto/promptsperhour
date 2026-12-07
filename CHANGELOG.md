@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - Period stats show the last 7 and last 30 days instead of this week and this month
 
